@@ -26,7 +26,10 @@ Damit KI-Assistenten (z. B. Claude, GitHub Copilot, opencode) und Programme die 
 - [`llms.txt`](llms.txt) — Kurzanleitung für KI-Assistenten (Roh-URL-Vertrag, Discovery-Dateien, Beispiele).
 - `format_versions.json` (Repo-Wurzel) — alle Formatversionen inkl. `valid_from` und `latest`.
 - `<FV>/index.json` — Katalog je Formatversion (`ebd_code`, `ebd_name`, `chapter`, `section`, `role`, `pruefidentifikatoren`).
-- `<FV>/pruefi_to_key.json` — Prüfidentifikator → EBD-Kennung (der wichtigste Lookup, da Prüfidentifikatoren direkt aus AHBs/EDIFACT zitiert werden).
+- `<FV>/pruefi_to_keys.json` — Prüfidentifikator → alle EBD-Kennungen, die ihn verwenden (der wichtigste Lookup, da Prüfidentifikatoren direkt aus AHBs/EDIFACT zitiert werden).
+- `<FV>/pruefi_to_key.json` — ältere Variante mit nur einem EBD je Prüfidentifikator; `pruefi_to_keys.json` bevorzugen.
+
+Die Zuordnung Prüfidentifikator ↔ EBD steht bewusst mehrfach im Verzeichnis: Quelle ist `metadata.pruefidentifikatoren` in jeder `<EBD>.json`; `index.json`, `pruefi_to_keys.json` und `pruefi_to_key.json` sind daraus abgeleitete Sichten desselben Exports.
 - `<FV>/ebd.schema.json` — JSON-Schema der `<EBD>.json`-Dateien.
 - `<FV>/<EBD>.outcomes.json` — je EBD mit Tabelle: welche Prüfschritte ein Ergebniscode impliziert und welche Codes nach einer Antwort noch erreichbar sind (ab `FV2510`; berechnet mit [`rebdhuhn.explain_outcomes`](https://github.com/Hochfrequenz/rebdhuhn#explain-the-outcomes-which-checks-lead-to-a-result-code)).
 - `<FV>/ebd_outcomes.schema.json` — JSON-Schema der `<EBD>.outcomes.json`-Dateien.
@@ -36,7 +39,7 @@ Für Menschen gibt es dieselben Diagramme in der Web-Ansicht, per Deep-Link dire
 
 Einzelne Dateien sind stabil über Roh-URLs abrufbar: `https://raw.githubusercontent.com/Hochfrequenz/machine-readable_entscheidungsbaumdiagramme/main/<FV>/<EBD>.<ext>`.
 
-Die formatversionsspezifischen Dateien (`<FV>/index.json`, `<FV>/pruefi_to_key.json`, `<FV>/ebd.schema.json`, `<FV>/ebd_outcomes.schema.json`, `<FV>/<EBD>.outcomes.json`) sind Nebenprodukte der [EBD Toolchain](https://github.com/Hochfrequenz/ebd_toolchain) und werden bei jedem Lauf neu erzeugt — bitte nicht von Hand pflegen. `format_versions.json` (Repo-Wurzel) wird nicht von der Toolchain erzeugt (die Formatversionen inkl. `valid_from` stammen aus `efoli`); `llms.txt` wird von Hand gepflegt.
+Die formatversionsspezifischen Dateien (`<FV>/index.json`, `<FV>/pruefi_to_keys.json`, `<FV>/pruefi_to_key.json`, `<FV>/ebd.schema.json`, `<FV>/ebd_outcomes.schema.json`, `<FV>/<EBD>.outcomes.json`) sind Nebenprodukte der [EBD Toolchain](https://github.com/Hochfrequenz/ebd_toolchain) und werden bei jedem Lauf neu erzeugt — bitte nicht von Hand pflegen. `format_versions.json` (Repo-Wurzel) wird nicht von der Toolchain erzeugt (die Formatversionen inkl. `valid_from` stammen aus `efoli`); `llms.txt` wird von Hand gepflegt.
 
 ## Motivation
 
