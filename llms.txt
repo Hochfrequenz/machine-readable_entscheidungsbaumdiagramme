@@ -46,7 +46,7 @@ mit `<FV>` ∈ den Formatversionen aus `format_versions.json`, `<EBD>` = EBD-Ken
 - **`/<FV>/pruefi_to_key.json`** — ältere Variante desselben Lookups mit nur **einem** EBD je
   Prüfidentifikator (dem mit der kleinsten Kennung); die übrigen fehlen. Nur noch für bestehende Nutzer
   vorhanden, `pruefi_to_keys.json` bevorzugen.
-- Die Zuordnung Prüfidentifikator ↔ EBD steht damit bewusst **mehrfach** (redundant) im Verzeichnis: Quelle
+- Die Zuordnung Prüfidentifikator ↔ EBD steht damit je Formatversion bewusst **mehrfach** (redundant): Quelle
   ist `metadata.pruefidentifikatoren` in jeder `<EBD>.json`; `index.json` (EBD → Prüfidentifikatoren),
   `pruefi_to_keys.json` und `pruefi_to_key.json` (Prüfidentifikator → EBD) sind daraus abgeleitete Sichten
   desselben Exports und widersprechen sich nicht.
@@ -189,7 +189,8 @@ outcomes = EbdOutcomes.model_validate_json(requests.get(f"{base}/E_0003.outcomes
    `multi_step_instructions` prüfen (hier `false`/`null`).
 4. Den Deep-Link mitgeben: `https://ebd.hochfrequenz.de/ebd/?formatversion=FV2610&ebd=E_0623`.
 
-Ältere Formatversionen (vor `FV2510`) haben weder `.outcomes.json` noch `index.json`/`pruefi_to_keys.json`/`pruefi_to_key.json`.
+Ältere Formatversionen (vor `FV2510`) haben weder `.outcomes.json` noch `index.json`, `pruefi_to_keys.json`
+oder `pruefi_to_key.json`.
 Dort steht die Zuordnung, sofern vorhanden, nur in `metadata.pruefidentifikatoren` der einzelnen
 `<EBD>.json`; die EBD-Kennung also vom/von der Nutzer:in erfragen oder aus einer neueren Formatversion
 ableiten und prüfen, ob `<FV>/<EBD>.json` existiert. Den Baum dann anhand der `rows` selbst ablaufen.
@@ -202,7 +203,8 @@ jeder EBD kommt in jeder FV vor.)
 ## Hinweise
 
 - Zum Argumentieren `.json`/`.puml`/`.dot` verwenden, **nicht** `.svg`.
-- Die formatversionsspezifischen Dateien (`index.json`, `pruefi_to_keys.json`, `pruefi_to_key.json`, `ebd.schema.json`,
+- Die formatversionsspezifischen Dateien (`index.json`, `pruefi_to_keys.json`, `pruefi_to_key.json`,
+  `ebd.schema.json`,
   `ebd_outcomes.schema.json`) und die `<EBD>.outcomes.json` werden von der
   EBD Toolchain automatisch erzeugt (siehe README „Unter der Haube"); nicht von Hand pflegen. `format_versions.json`
   wird nicht von der Toolchain erzeugt (die Formatversionen inkl. `valid_from` stammen aus `efoli`); diese `llms.txt`
