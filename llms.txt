@@ -39,10 +39,17 @@ mit `<FV>` ∈ den Formatversionen aus `format_versions.json`, `<EBD>` = EBD-Ken
 - **`/<FV>/index.json`** — Katalog je Formatversion: ein **JSON-Array** von Objekten
   `{ ebd_code, ebd_name, chapter, section, role, pruefidentifikatoren }` (Letzteres eine Liste von Prüfi-Strings).
   Nutze `ebd_name`/`chapter`/`section` für die natürlichsprachliche Suche → `ebd_code`.
-- **`/<FV>/pruefi_to_key.json`** — **Prüfidentifikator → EBD-Kennung**. Der wichtigste Lookup, denn
-  Nutzer:innen zitieren Prüfidentifikatoren (z. B. `55002`) direkt aus AHBs/EDIFACT.
-  Achtung: je Prüfidentifikator steht hier nur **ein** EBD; gehört er zu mehreren (häufig!), fehlen die
-  übrigen. Für eine vollständige Liste `index.json` nach dem Prüfidentifikator durchsuchen.
+- **`/<FV>/pruefi_to_keys.json`** — **Prüfidentifikator → Liste aller EBD-Kennungen**, die ihn verwenden
+  (z. B. `"55003": ["E_0622", "E_0623", "E_0624"]`). Der wichtigste Lookup, denn Nutzer:innen zitieren
+  Prüfidentifikatoren (z. B. `55002`) direkt aus AHBs/EDIFACT. Ein Prüfidentifikator gehört häufig zu
+  mehreren EBDs.
+- **`/<FV>/pruefi_to_key.json`** — ältere Variante desselben Lookups mit nur **einem** EBD je
+  Prüfidentifikator (dem mit der kleinsten Kennung); die übrigen fehlen. Nur noch für bestehende Nutzer
+  vorhanden, `pruefi_to_keys.json` bevorzugen.
+- Die Zuordnung Prüfidentifikator ↔ EBD steht damit je Formatversion bewusst **mehrfach** (redundant): Quelle
+  ist `metadata.pruefidentifikatoren` in jeder `<EBD>.json`; `index.json` (EBD → Prüfidentifikatoren),
+  `pruefi_to_keys.json` und `pruefi_to_key.json` (Prüfidentifikator → EBD) sind daraus abgeleitete Sichten
+  desselben Exports und widersprechen sich nicht.
 - **`/<FV>/ebd.schema.json`** — JSON-Schema der `<EBD>.json`-Dateien (Knoten, Prüfschritte, Ergebnisse).
 - **`/<FV>/ebd_outcomes.schema.json`** — JSON-Schema der `<EBD>.outcomes.json`-Dateien (falls vorhanden).
 - **`/<FV>/export_report.json`** — Bericht der Toolchain, warum Dateien fehlen (siehe „Fehlende Dateien“);
@@ -76,10 +83,10 @@ Regel nicht selbst abgelaufen werden muss (Grenzen siehe „Wichtig für die Int
 
 Antwortcodes sind **nicht** EBD-übergreifend eindeutig (z. B. kommt `A99` in Dutzenden EBDs vor, mit je
 eigener Bedeutung) – immer zuerst den EBD bestimmen. Vorsicht beim Weg über den Prüfidentifikator:
-`pruefi_to_key.json` nennt je Prüfidentifikator nur **einen** EBD, obwohl viele Prüfidentifikatoren zu
-mehreren EBDs gehören (in `FV2610` z. B. `21043` → `E_0526`, `E_0528`, `E_0529`, `E_0535`, `E_0536`).
-Deshalb in `index.json` alle Einträge suchen, deren `pruefidentifikatoren` den Wert enthalten, und bei
-mehreren Kandidaten anhand von Prozess/Rolle (`ebd_name`, `section`, `role`) auswählen oder nachfragen.
+viele Prüfidentifikatoren gehören zu mehreren EBDs (in `FV2610` z. B. `21043` → `E_0526`, `E_0528`,
+`E_0529`, `E_0535`, `E_0536`). Deshalb `pruefi_to_keys.json` verwenden (nicht `pruefi_to_key.json`, das nur
+einen davon nennt) und bei mehreren Kandidaten anhand von Prozess/Rolle (`ebd_name`, `section`, `role` aus
+`index.json`) auswählen oder nachfragen.
 
 Aufbau (Details: `ebd_outcomes.schema.json`):
 
@@ -164,7 +171,7 @@ outcomes = EbdOutcomes.model_validate_json(requests.get(f"{base}/E_0003.outcomes
 
 **„Zeig mir den Entscheidungsbaum zu Prüfidentifikator 55002" (neueste FV):**
 1. `format_versions.json` → `latest` (z. B. `FV2610`).
-2. `FV2610/pruefi_to_key.json` → `"55002": "E_0xxx"`.
+2. `FV2610/pruefi_to_keys.json` → `"55002": ["E_0xxx"]` (bei mehreren Einträgen auswählen/nachfragen).
 3. `FV2610/E_0xxx.json` (Struktur; `.puml` für den Graphen, falls vorhanden) über den Roh-URL-Vertrag laden.
 
 **„Welcher EBD prüft die Antwort auf eine Lieferantenwechsel-Anmeldung in der GPKE?":**
@@ -173,8 +180,8 @@ outcomes = EbdOutcomes.model_validate_json(requests.get(f"{base}/E_0003.outcomes
 3. `<ebd_code>.json`/`.puml` über den Roh-URL-Vertrag laden.
 
 **„Ich habe zu Prüfidentifikator 55002 den Code A50 bekommen – warum?“ (Stand `FV2610`):**
-1. `FV2610/index.json` nach Einträgen mit `55002` in `pruefidentifikatoren` durchsuchen → hier genau
-   `E_0623` (bei mehreren Treffern auswählen/nachfragen, siehe oben).
+1. `FV2610/pruefi_to_keys.json` → `"55002": ["E_0623"]`, hier also genau `E_0623` (bei mehreren Einträgen
+   auswählen/nachfragen, siehe oben).
 2. `FV2610/E_0623.outcomes.json` laden, in `outcomes` den Eintrag mit `result_code == "A50"` suchen.
 3. Ergebnis erklären: `notes` („Der LFA hat der Anfrage zur Beendigung der Zuordnung widersprochen“),
    `certain_steps` mit den Fragen aus `steps` (hier Schritte 10, 20, 30, 40 mit „ja“, Schritt 50 mit „nein“;
@@ -182,7 +189,8 @@ outcomes = EbdOutcomes.model_validate_json(requests.get(f"{base}/E_0003.outcomes
    `multi_step_instructions` prüfen (hier `false`/`null`).
 4. Den Deep-Link mitgeben: `https://ebd.hochfrequenz.de/ebd/?formatversion=FV2610&ebd=E_0623`.
 
-Ältere Formatversionen (vor `FV2510`) haben weder `.outcomes.json` noch `index.json`/`pruefi_to_key.json`.
+Ältere Formatversionen (vor `FV2510`) haben weder `.outcomes.json` noch `index.json`, `pruefi_to_keys.json`
+oder `pruefi_to_key.json`.
 Dort steht die Zuordnung, sofern vorhanden, nur in `metadata.pruefidentifikatoren` der einzelnen
 `<EBD>.json`; die EBD-Kennung also vom/von der Nutzer:in erfragen oder aus einer neueren Formatversion
 ableiten und prüfen, ob `<FV>/<EBD>.json` existiert. Den Baum dann anhand der `rows` selbst ablaufen.
@@ -195,7 +203,8 @@ jeder EBD kommt in jeder FV vor.)
 ## Hinweise
 
 - Zum Argumentieren `.json`/`.puml`/`.dot` verwenden, **nicht** `.svg`.
-- Die formatversionsspezifischen Dateien (`index.json`, `pruefi_to_key.json`, `ebd.schema.json`,
+- Die formatversionsspezifischen Dateien (`index.json`, `pruefi_to_keys.json`, `pruefi_to_key.json`,
+  `ebd.schema.json`,
   `ebd_outcomes.schema.json`) und die `<EBD>.outcomes.json` werden von der
   EBD Toolchain automatisch erzeugt (siehe README „Unter der Haube"); nicht von Hand pflegen. `format_versions.json`
   wird nicht von der Toolchain erzeugt (die Formatversionen inkl. `valid_from` stammen aus `efoli`); diese `llms.txt`
