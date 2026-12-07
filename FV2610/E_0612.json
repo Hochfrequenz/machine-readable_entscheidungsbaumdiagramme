@@ -3,6 +3,7 @@
     "chapter": "GPKE",
     "ebd_code": "E_0612",
     "ebd_name": "E_0612_Abrechnungsdaten Bilanzkreisabrechnung prüfen",
+    "explanation": "* Anhand der aktuellen Formatvorgaben können maximal 8 Antwortcodes übermittelt werden. Daher können ggf. nicht alle möglichen Antwortcodes in einem Geschäftsvorfall übermittelt werden.",
     "link": null,
     "note": null,
     "pruefidentifikatoren": [
@@ -16,9 +17,9 @@
       }
     ],
     "release_information": {
-      "ebdamame_version": "v1.0.2",
+      "ebdamame_version": "v1.1.1",
       "original_release_date": "2026-04-01",
-      "rebdhuhn_version": "v1.4.1",
+      "rebdhuhn_version": "v1.5.0",
       "release_date": "2026-11-19",
       "version": "4.3"
     },
