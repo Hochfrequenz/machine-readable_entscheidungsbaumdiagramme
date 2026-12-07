@@ -51,6 +51,7 @@
           "description": "the pipeline stage that failed",
           "enum": [
             "scraping",
+            "explanation",
             "graph_conversion",
             "svg_export",
             "puml_export",
