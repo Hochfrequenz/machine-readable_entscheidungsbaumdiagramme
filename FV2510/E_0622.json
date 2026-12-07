@@ -3,6 +3,7 @@
     "chapter": "GPKE",
     "ebd_code": "E_0622",
     "ebd_name": "E_0622_Prüfen, ob Anmeldung direkt ablehnbar",
+    "explanation": "Dieses EBD berücksichtigt auch die Vorgaben aus dem KWKG, welche aktuell in der BNetzA-Festlegung BK6-22-024 nicht berücksichtigt sind. Weiterhin sind die konventionellen Anlagen („Nicht-EEG-/- KWKG“-Marktlokation) in diesem EBD berücksichtigt worden.",
     "link": null,
     "note": null,
     "pruefidentifikatoren": [
@@ -16,9 +17,9 @@
       }
     ],
     "release_information": {
-      "ebdamame_version": "v1.0.2",
+      "ebdamame_version": "v1.1.1",
       "original_release_date": "2025-04-01",
-      "rebdhuhn_version": "v1.4.1",
+      "rebdhuhn_version": "v1.5.0",
       "release_date": "2026-01-16",
       "version": "4.1"
     },

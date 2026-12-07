@@ -3,6 +3,7 @@
     "chapter": "Redispatch 2.0",
     "ebd_code": "E_0902",
     "ebd_name": "E_0902_Ausfallarbeit unter Einbeziehung Fahrplananteil plausibilisieren",
+    "explanation": "Das nachfolgende Entscheidungsbaum-Diagramm wird sowohl für die Ausfallarbeitszeitreihe als auch für die Fahrplananteilzeitreihe durchlaufen und können daher für die beiden Zeitreihen zu unterschiedlichen Ergebnissen führen.",
     "link": null,
     "note": null,
     "pruefidentifikatoren": [
@@ -12,9 +13,9 @@
       }
     ],
     "release_information": {
-      "ebdamame_version": "v1.0.2",
+      "ebdamame_version": "v1.1.1",
       "original_release_date": "2025-04-01",
-      "rebdhuhn_version": "v1.4.1",
+      "rebdhuhn_version": "v1.5.0",
       "release_date": "2026-01-16",
       "version": "4.1"
     },
