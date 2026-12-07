@@ -3,6 +3,7 @@
     "chapter": "MaBiS",
     "ebd_code": "E_0047",
     "ebd_name": "E_0047_Marktlokationen mit LF-CL abgleichen",
+    "explanation": "* Alle Prüfungen sind auszuführen. Wenn mindestens eine Prüfung ein negatives Ergebnis ergibt, wird in der Korrekturliste ein Eintrag mit der genannten Ablehnung erstellt und mit allen abweichenden bilanzierungsrelevanten Stammdaten der jeweiligen Marktlokation gefüllt. Verhindert die Prognosegrundlage der jeweiligen Marktlokation die Prüfung einer Frage, so ist die entsprechende Frage mit „ja“ zu beantworten.\nBsp.: Bei einer Marktlokation mit einer Prognose auf Basis von Werten muss die Frage „Entspricht die veranschlagte Prognosemenge (JVP, spezifische elektrische Arbeit) der zwischen NB und LF ausgetauschten Prognosemenge?“ mit „ja“ beantwortet werden.",
     "link": null,
     "note": null,
     "pruefidentifikatoren": [
@@ -12,9 +13,9 @@
       }
     ],
     "release_information": {
-      "ebdamame_version": "v1.0.2",
+      "ebdamame_version": "v1.1.1",
       "original_release_date": "2025-10-01",
-      "rebdhuhn_version": "v1.4.1",
+      "rebdhuhn_version": "v1.5.0",
       "release_date": "2026-06-23",
       "version": "4.2"
     },
