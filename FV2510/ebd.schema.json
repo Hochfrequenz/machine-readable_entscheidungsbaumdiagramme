@@ -134,6 +134,18 @@
           "title": "Ebd Name",
           "type": "string"
         },
+        "explanation": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Explanation"
+        },
         "link": {
           "anyOf": [
             {

@@ -3,6 +3,7 @@
     "chapter": "GPKE",
     "ebd_code": "E_0503",
     "ebd_name": "E_0503_Rechnung einer sonstigen Leistung prüfen",
+    "explanation": "Hinweis: Die Abrechnung der \"Blindarbeit\" erfolgt unter Angabe der ID der Lokation. In diesem Entscheidungsbaumdiagramm ist unter Lokation für den Abrechnungszeitraum zwischen dem 01.01.2023, 00:00 Uhr und dem 01.01.2024, 00:00 Uhr die Marktlokation gemeint und für den Abrechnungszeitraum ab dem 01.01.2024, 00:00 Uhr die Netzlokation.",
     "link": null,
     "note": null,
     "pruefidentifikatoren": [
@@ -12,9 +13,9 @@
       }
     ],
     "release_information": {
-      "ebdamame_version": "v1.0.2",
+      "ebdamame_version": "v1.1.1",
       "original_release_date": "2025-04-01",
-      "rebdhuhn_version": "v1.4.1",
+      "rebdhuhn_version": "v1.5.0",
       "release_date": "2026-01-16",
       "version": "4.1"
     },
