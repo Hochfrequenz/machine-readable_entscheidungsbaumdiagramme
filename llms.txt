@@ -136,10 +136,10 @@ Rohdateien sind für Maschinen. Wenn ein Mensch den Baum ansehen soll, verlinke 
 (interaktives Diagramm, Filter, Download):
 
 ```
-https://ebd.hochfrequenz.de/ebd/?formatversion=<FV>&ebd=<EBD>
+https://ebd.hochfrequenz.app/ebd/?formatversion=<FV>&ebd=<EBD>
 ```
 
-z. B. `https://ebd.hochfrequenz.de/ebd/?formatversion=FV2610&ebd=E_0003`.
+z. B. `https://ebd.hochfrequenz.app/ebd/?formatversion=FV2610&ebd=E_0003`.
 
 - Immer die **konkrete** Formatversion verlinken, auf die sich die Antwort bezieht. `formatversion=current`
   gibt es zwar, die Web-Ansicht weicht aber auf ihre neueste vorhandene Formatversion aus, wenn sie die
@@ -187,7 +187,7 @@ outcomes = EbdOutcomes.model_validate_json(requests.get(f"{base}/E_0003.outcomes
    `certain_steps` mit den Fragen aus `steps` (hier Schritte 10, 20, 30, 40 mit „ja“, Schritt 50 mit „nein“;
    `route_count` 1, also genau ein Weg). `possible_steps` wären „je nach Weg“. `has_wildcard_outcome` und
    `multi_step_instructions` prüfen (hier `false`/`null`).
-4. Den Deep-Link mitgeben: `https://ebd.hochfrequenz.de/ebd/?formatversion=FV2610&ebd=E_0623`.
+4. Den Deep-Link mitgeben: `https://ebd.hochfrequenz.app/ebd/?formatversion=FV2610&ebd=E_0623`.
 
 Ältere Formatversionen (vor `FV2510`) haben weder `.outcomes.json` noch `index.json`, `pruefi_to_keys.json`
 oder `pruefi_to_key.json`.
