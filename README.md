@@ -35,7 +35,7 @@ Damit KI-Assistenten (z. B. Claude, GitHub Copilot, opencode) und Programme die 
 
 Die Zuordnung Prüfidentifikator ↔ EBD steht je Formatversion bewusst mehrfach in den Daten: Quelle ist `metadata.pruefidentifikatoren` in jeder `<EBD>.json`; `index.json`, `pruefi_to_keys.json` und `pruefi_to_key.json` sind daraus abgeleitete Sichten desselben Exports.
 
-Für Menschen gibt es dieselben Diagramme in der Web-Ansicht, per Deep-Link direkt auf einen EBD: `https://ebd.hochfrequenz.de/ebd/?formatversion=<FV>&ebd=<EBD>` (z. B. [E_0003 in FV2610](https://ebd.hochfrequenz.de/ebd/?formatversion=FV2610&ebd=E_0003)). KI-Assistenten sollten ihren Nutzer:innen neben den Rohdaten diesen Link mitgeben. Die Web-Ansicht erfordert eine Anmeldung; ohne Anmeldung landet der Link auf der Startseite und muss danach erneut geöffnet werden.
+Für Menschen gibt es dieselben Diagramme in der Web-Ansicht, per Deep-Link direkt auf einen EBD: `https://ebd.hochfrequenz.app/ebd/?formatversion=<FV>&ebd=<EBD>` (z. B. [E_0003 in FV2610](https://ebd.hochfrequenz.app/ebd/?formatversion=FV2610&ebd=E_0003)). KI-Assistenten sollten ihren Nutzer:innen neben den Rohdaten diesen Link mitgeben. Die Web-Ansicht erfordert eine Anmeldung; ohne Anmeldung landet der Link auf der Startseite und muss danach erneut geöffnet werden.
 
 Einzelne Dateien sind stabil über Roh-URLs abrufbar: `https://raw.githubusercontent.com/Hochfrequenz/machine-readable_entscheidungsbaumdiagramme/main/<FV>/<EBD>.<ext>`.
 
